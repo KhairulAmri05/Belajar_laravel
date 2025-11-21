@@ -3,42 +3,47 @@
 @section('title', 'Dashboard')
 
 @section('content')
-<h1 class="mb-4">Dashboard</h1>
 
-<!-- Card Statistik User -->
-<div class="row mb-4">
-    <div class="col-md-4">
-        <div class="card p-3 text-center">
-            <h5 class="card-title">Total Users</h5>
-            <p class="card-text fs-3">{{ $users->count() }}</p>
+<div class="container">
+
+    <h1 class="mb-4">Dashboard</h1>
+
+    <!-- Card Statistik User -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card p-3 text-center bg-dark text-light border-secondary"
+             style="width: 200px; height: 50px; border-radius:5px;">
+             <h6 class="card-title fs-6">Total User : {{ $users->count() }}</h6>
+            </div>
         </div>
     </div>
-</div>
 
-<!-- Tabel User -->
-@if($users->count() > 0)
-<table class="table table-striped table-hover text-light">
-    <thead>
-        <tr>
-            <th>ID</th>
-            <th>Name</th>
-            <th>Email</th>
-            <th>Role</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach($users as $user)
-        <tr>
-            <td>{{ $user->id }}</td>
-            <td>{{ $user->name }}</td>
-            <td>{{ $user->email }}</td>
-            <td>{{ $user->role }}</td>
-        </tr>
-        @endforeach
-    </tbody>
-</table>
-@else
-<p>Tidak ada user yang terdaftar.</p>
-@endif
+    <!-- Table User -->
+    @if($users->count() > 0)
+    <table class="table table-dark table-striped table-hover mt-3">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach($users as $user)
+            <tr>
+                <td>{{ $user->id }}</td>
+                <td>{{ $user->name }}</td>
+                <td>{{ $user->email }}</td>
+                <td>{{ $user->role }}</td>
+            </tr>
+            @endforeach
+        </tbody>
+    </table>
+    @else
+    <p>Tidak ada user yang terdaftar.</p>
+    @endif
+
+</div>
 
 @endsection
