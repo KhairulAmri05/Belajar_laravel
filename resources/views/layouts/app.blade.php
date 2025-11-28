@@ -1,56 +1,96 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Dashboard')</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>@yield('title', 'App')</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
     <style>
-        html, body {
-            height: 100%;
-            margin: 0;
-            background-color: #121212;
-            color: #f5f5f5;
-        }
         body {
-            display: flex;
-            flex-direction: column;
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: #0d1117;
+            color: #e6edf3;
         }
-        .content {
-            flex: 1 0 auto; /* konten bisa mengembang, dorong footer ke bawah */
+
+        a { color: #58a6ff; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+        .container {
+            width: 90%;
+            max-width: 900px;
+            margin: auto;
+            padding-top: 2rem;
         }
-        footer {
-            flex-shrink: 0;
-            background-color: #1b1b1b;
-            text-align: center;
+
+        nav {
+            background: #161b22;
             padding: 1rem;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
         }
-        .card, .table { background-color: #1e1e1e; }
-        a.nav-link:hover { color: #ffd700 !important; }
-        .navbar { background-color: #1b1b1b; }
+
+        nav a {
+            margin-right: 1rem;
+            font-weight: 600;
+        }
+
+        .card {
+            background: #161b22;
+            padding: 1.5rem;
+            border-radius: 16px;
+            margin-bottom: 1rem;
+            border: 1px solid #30363d;
+        }
+
+        input, textarea {
+            width: 100%;
+            background: #0d1117;
+            border: 1px solid #30363d;
+            color: #e6edf3;
+            border-radius: 8px;
+            padding: .75rem;
+            margin-bottom: 1rem;
+        }
+
+        button {
+            background: #238636;
+            color: white;
+            padding: .75rem 1.5rem;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        button:hover {
+            background: #2ea043;
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1rem;
+        }
+
+        .muted {
+            color: #8b949e;
+        }
+
+        hr { border-color: #30363d; margin: 1rem 0; }
     </style>
 </head>
+
 <body>
-
-<nav class="navbar navbar-expand-lg navbar-dark">
-    <div class="container-fluid">
-        <a class="navbar-brand" href="#">My Laravel App</a>
-        <div class="collapse navbar-collapse">
-            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                <li class="nav-item"><a class="nav-link" href="#">Dashboard</a></li>
-                <li class="nav-item"><a class="nav-link" href="#">Users</a></li>
-            </ul>
-        </div>
+    <div class="container">
+        @include('partials.nav')
+        @yield('content')
     </div>
-</nav>
-
-<div class="container content mt-4">
-    @yield('content')
-</div>
-
-<footer>
-    &copy; 2025 My Laravel App
-</footer>
-
 </body>
 </html>
